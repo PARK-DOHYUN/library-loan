@@ -1,3 +1,27 @@
 spring:
   application:
     name: libraryloan
+
+  # DB 연결
+  datasource:
+    url: jdbc:h2:mem:practice        # H2 메모리 DB. 서버를 끄면 데이터가 사라짐, jdbc:h2:mem:(마음대로 적기)
+    # 기본 값
+    username: sa                     # H2 기본 사용자 (시스템 관리자)
+    password:                        # 비밀번호 없음 (빈 값)
+
+  # H2 웹 콘솔
+  # 브라우저에서 DB를 관리 가능 (SQL로 조회, 수정, 삭제)
+  # 접속할 때 JDBC URL, 사용자, 비밀번호를 위 datasource와 똑같이 입력
+  h2:
+    console:
+      enabled: true                  # localhost:8080/h2-console 접속 가능
+
+  # JPA
+  jpa:
+    hibernate:
+      ddl-auto: create               # 켤 때마다 엔티티대로 테이블을 새로 만듦 (운영 금지)
+    show-sql: true                   # 실행되는 SQL을 콘솔에 출력
+    open-in-view: false              # Controller에서 지연 로딩 금지 (Service에서 DTO로 바꾸기)
+    properties:
+      hibernate:
+        format_sql: true             # SQL을 줄바꿈해서 보기 좋게

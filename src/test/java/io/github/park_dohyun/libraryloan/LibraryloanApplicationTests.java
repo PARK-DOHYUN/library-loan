@@ -1,4 +1,4 @@
-package com.io.github.park_dohyun.libraryloan;
+package io.github.park_dohyun.libraryloan;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

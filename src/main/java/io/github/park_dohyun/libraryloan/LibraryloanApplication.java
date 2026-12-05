@@ -1,4 +1,4 @@
-package com.io.github.park_dohyun.libraryloan;
+package io.github.park_dohyun.libraryloan;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

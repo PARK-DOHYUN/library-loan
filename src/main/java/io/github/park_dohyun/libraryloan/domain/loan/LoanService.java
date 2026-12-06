@@ -1,6 +1,7 @@
 package io.github.park_dohyun.libraryloan.domain.loan;
 
 import io.github.park_dohyun.libraryloan.domain.book.Book;
+import io.github.park_dohyun.libraryloan.domain.book.BookRepository;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanRequest;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanResponse;
 import io.github.park_dohyun.libraryloan.global.exception.BusinessException;
@@ -17,9 +18,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class LoanService {
 
     private final LoanRepository repository;
+    private final BookRepository bookRepository;
 
-    public LoanResponse create(LoanRequest request, Book book){
-
+    public LoanResponse create(LoanRequest request, Long id){
+        Book book = bookRepository.findById(id).orElseThrow(()-> new BusinessException(ErrorCode.BOOK_NOT_FOUND));
         Loan saved = repository.save(request.toEntity(book));
 
         return LoanResponse.from(saved);

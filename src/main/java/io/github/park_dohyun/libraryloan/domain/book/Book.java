@@ -53,7 +53,9 @@ public class Book {
 
     public void update(String  title,
                 String author){
-        this.title = title;
+        if(title != null)
+            this.title = title;
+        if(author != null)
         this.author = author;
     }
 }

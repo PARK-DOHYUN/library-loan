@@ -32,7 +32,7 @@ public class BookController {
     }
 
     // 도서 갱신
-    @PostMapping("/{id}")
+    @PatchMapping("/{id}")
     public BookResponse update(
             @PathVariable  Long id,
             @RequestBody @Valid BookUpdateRequest request){
@@ -40,8 +40,8 @@ public class BookController {
     }
 
     // 도서 삭제
-    @DeleteMapping("/id")
-    public ResponseEntity<BookResponse> delete(
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(
             @PathVariable  Long id){
         bookService.delete(id);
         return ResponseEntity.noContent().build();

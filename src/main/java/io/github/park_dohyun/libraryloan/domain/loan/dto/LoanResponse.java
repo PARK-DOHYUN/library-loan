@@ -27,10 +27,10 @@ public record LoanResponse(
         loan.getBorrowerName(),
         loan.getLoanDate(),
         loan.getDueDate(),
-        loan.getReturnDate(),
+        loan.getReturnedDate(),
         loan.getStatus(),
         loan.isExtended(),
-        loan.isOverdue()
+                loan.isOverdue()
         );
     }
 

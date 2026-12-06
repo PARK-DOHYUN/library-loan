@@ -1,10 +1,13 @@
 package io.github.park_dohyun.libraryloan.domain.loan;
 
+import io.github.park_dohyun.libraryloan.domain.book.Book;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanRequest;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanResponse;
 import io.github.park_dohyun.libraryloan.global.exception.BusinessException;
 import io.github.park_dohyun.libraryloan.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,9 +18,9 @@ public class LoanService {
 
     private final LoanRepository repository;
 
-    public LoanResponse create(LoanRequest request){
+    public LoanResponse create(LoanRequest request, Book book){
 
-        Loan saved = repository.save(request.Loaned());
+        Loan saved = repository.save(request.toEntity(book));
 
         return LoanResponse.from(saved);
     }
@@ -35,21 +38,38 @@ public class LoanService {
     }
 
     // 페이징
+    public Page<LoanResponse> getLoans(LoanStatus loanstatus, String borrowerName, Pageable pageable) {
 
+        boolean status = loanstatus != null;
+        boolean name = borrowerName != null && !borrowerName.isBlank();
 
+        Page<Loan> loans;
+
+        if (status && name) {
+            loans = repository.findAllByStatusAndBorrowerName(loanstatus, borrowerName, pageable);
+        } else if (status) {
+            loans = repository.findAllByStatus(loanstatus, pageable);
+        } else if (name) {
+            loans = repository.findAllByBorrowerName(borrowerName, pageable);
+        } else {
+            loans = repository.findAll(pageable);
+        }
+
+        return loans.map(LoanResponse::from);
+    }
 
 
     // 반납
     public LoanResponse Returned(Long id){
         Loan loan = getLoan(id);
-        loan.Returned();
+        loan.returned();
         return LoanResponse.from(loan);
     }
 
     // 연장
     public LoanResponse Extend(Long id){
         Loan loan = getLoan(id);
-        loan.Extend();
+        loan.extend();
         return LoanResponse.from(loan);
     }
 

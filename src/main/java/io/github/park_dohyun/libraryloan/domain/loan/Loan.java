@@ -2,12 +2,7 @@ package io.github.park_dohyun.libraryloan.domain.loan;
 
 import io.github.park_dohyun.libraryloan.domain.book.Book;
 import jakarta.persistence.*;
-import lombok.AccessLevel;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import org.springframework.context.annotation.Lazy;
-import org.springframework.data.annotation.CreatedDate;
+import lombok.*;
 
 import java.time.LocalDate;
 
@@ -18,11 +13,11 @@ public class Loan {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
 
     // 어떤 책을 빌렸는지
     @ManyToOne(fetch = FetchType.LAZY)
-    @Column(nullable = false)
+    @JoinColumn(nullable = false)
     private Book book;
 
     // 대출자 이름
@@ -30,7 +25,6 @@ public class Loan {
     private String borrowerName;
 
     // 대출한 날짜
-    @CreatedDate
     @Column(nullable = false)
     private LocalDate loanDate;
 
@@ -40,40 +34,40 @@ public class Loan {
 
     // 반납일
     @Column(nullable = true)
-    private LocalDate returnDate;
+    private LocalDate returnedDate;
 
     // 대출 상태
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private LoanStatus status;
 
     // 연장 여부
     private boolean extended;
 
-    // 연체 상태
-    private  boolean overdue;
-
     @Builder
     public Loan(
             Book book,
-            String borrowerName
+            String borrowerName,
+            LocalDate dueDate
     ){
         this.book = book;
         this.borrowerName = borrowerName;
-        this.returnDate = null;
+        this.loanDate = LocalDate.now();
+        this.dueDate = dueDate;
+        this.returnedDate = null;
         this.status = LoanStatus.ON_LOAN;
         this.extended = false;
-        this.overdue = false;
     }
 
-    public void Returned(){
+    public void returned(){
         this.status = LoanStatus.RETURNED;
     }
 
-    public void Extend(){
+    public void extend(){
         this.extended = true;
     }
 
-    public void Overdue(){
-        this.overdue = true;
+    public boolean isOverdue(){
+        return (this.dueDate.isBefore(LocalDate.now()) && status == LoanStatus.ON_LOAN);
     }
 }

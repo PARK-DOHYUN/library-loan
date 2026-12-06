@@ -6,10 +6,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface LoanRepository extends JpaRepository<Loan, Long> {
 
-    // 대출자 이름 검색
-    Page<Loan> findAllByBorrowerNameContaining (String keyword, Pageable pageable);
+    // 상태
+    Page<Loan> findAllByStatus(LoanStatus status, Pageable pageable);
 
-    // 대출 상태 검색
-    Page<Loan> findAllByStatusContaining (LoanStatus loanStatus,Pageable pageable);
+    // 대출자
+    Page<Loan> findAllByBorrowerName(String borrowerName, Pageable pageable);
 
+
+    Page<Loan> findAllByStatusAndBorrowerName(LoanStatus status, String borrowerName, Pageable pageable);
 }

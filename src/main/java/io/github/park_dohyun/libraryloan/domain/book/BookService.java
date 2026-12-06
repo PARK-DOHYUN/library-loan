@@ -7,8 +7,14 @@ import io.github.park_dohyun.libraryloan.global.exception.BusinessException;
 import io.github.park_dohyun.libraryloan.global.exception.ErrorCode;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.security.Key;
 
 @Service
 @RequiredArgsConstructor
@@ -38,6 +44,17 @@ public class BookService {
     // 도서 단건 조회
     public BookResponse findById(Long id){
         return BookResponse.from(getBook(id));
+    }
+
+    // 페이징
+    public Page<BookResponse> findAll(String titleKeyword,String authorKeyword, Pageable pageable){
+        String title = (titleKeyword == null || titleKeyword.isBlank()) ? "" : titleKeyword;
+        String author = (authorKeyword == null || authorKeyword.isBlank()) ? "" : authorKeyword;
+
+        Page<Book> books = bookRepository.findAllByTitleContainingIgnoreCaseAndAuthor(title,author,pageable);
+
+        return books.map(BookResponse::from);
+
     }
 
     // 도서 수정

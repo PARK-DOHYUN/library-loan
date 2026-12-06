@@ -38,7 +38,7 @@ public class LoanService {
     }
 
     // 페이징
-    public Page<LoanResponse> getLoans(LoanStatus loanstatus, String borrowerName, Pageable pageable) {
+    public Page<LoanResponse> findAll(LoanStatus loanstatus, String borrowerName, Pageable pageable) {
 
         boolean status = loanstatus != null;
         boolean name = borrowerName != null && !borrowerName.isBlank();

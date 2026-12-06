@@ -18,6 +18,6 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     boolean existsByIsbn(String isbn);
 
 
-    Page<Book> findAllByTitleContainingIgnoreCaseAndAuthor (String titleKeyword, String authorKeyword, Pageable pageable);
+    Page<Book> findAllByTitleContainingIgnoreCaseAndAuthorContainingIgnoreCase (String titleKeyword, String authorKeyword, Pageable pageable);
 
 }

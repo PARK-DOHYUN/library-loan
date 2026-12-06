@@ -8,37 +8,33 @@ import io.github.park_dohyun.libraryloan.global.exception.ErrorCode;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.security.Key;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class BookService {
 
-    private final BookRepository bookRepository;
+    private final BookRepository repository;
 
     // 도서 등록
     @Transactional
     public BookResponse create(BookCreateRequest request){
         // ISBN 중복 검사
-        if(bookRepository.existsByIsbn(request.isbn())){
+        if(repository.existsByIsbn(request.isbn())){
             throw new BusinessException(ErrorCode.DUPLICATE_ISBN);
         }
 
-        Book saved = bookRepository.save(request.toEntity());
+        Book saved = repository.save(request.toEntity());
 
         return BookResponse.from(saved);
     }
 
     // 도서 조회
     private Book getBook(Long id){
-        return bookRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.BOOK_NOT_FOUND));
+        return repository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.BOOK_NOT_FOUND));
     }
 
     // 도서 단건 조회
@@ -51,7 +47,7 @@ public class BookService {
         String title = (titleKeyword == null || titleKeyword.isBlank()) ? "" : titleKeyword;
         String author = (authorKeyword == null || authorKeyword.isBlank()) ? "" : authorKeyword;
 
-        Page<Book> books = bookRepository.findAllByTitleContainingIgnoreCaseAndAuthor(title,author,pageable);
+        Page<Book> books = repository.findAllByTitleContainingIgnoreCaseAndAuthorContainingIgnoreCase(title,author,pageable);
 
         return books.map(BookResponse::from);
 
@@ -62,7 +58,7 @@ public class BookService {
     public BookResponse update(Long id, BookUpdateRequest request){
         Book book = getBook(id);
         book.update(request.title(),request.author());
-        bookRepository.flush();
+        repository.flush();
         return BookResponse.from(book);
     }
 
@@ -70,6 +66,6 @@ public class BookService {
     @Transactional
     public void delete(Long id){
         Book book = getBook(id);
-        bookRepository.delete(book);
+        repository.delete(book);
     }
 }

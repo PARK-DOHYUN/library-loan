@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,11 +36,13 @@ public class BookController {
         return bookService.findById(id);
     }
 
-    @GetMapping
+   @GetMapping
     public PageResponse<BookResponse> findAll(
             @RequestParam(required = false) String title,
             @RequestParam(required = false) String author,
-            @PageableDefault(size = 10) Pageable pageable
+            // 기본값: 한 페이지 10개, id 내림차순(최신순)
+            // 클라이언트가 ?sort=title,asc를 보내면 그게 우선, 안 보내면 이 기본값 사용
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
             ){
         return PageResponse.from(bookService.findAll(title,author,pageable));
     }

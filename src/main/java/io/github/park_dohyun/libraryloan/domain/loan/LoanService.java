@@ -26,12 +26,12 @@ public class LoanService {
     public LoanResponse create(LoanRequest request) {
         Book book = bookRepository.findById(request.bookId()).orElseThrow(() -> new BusinessException(ErrorCode.BOOK_NOT_FOUND));
 
-        // 반납 예정일은 대출일로 부터 14일 이내
+        // R2: 반납 예정일은 대출일로 부터 14일 이내
         if(request.dueDate().isAfter(LocalDate.now().plusDays(14))){
             throw new BusinessException(ErrorCode.INVALID_DUE_DATE);
         }
 
-        // 한 책은 동시에 한 건만 대출
+        // R3: 한 책은 동시에 한 건만 대출
         boolean exists = repository.existsByBookIdAndStatus(request.bookId(),LoanStatus.ON_LOAN);
 
         if(exists){

@@ -46,13 +46,13 @@ public class GlobalExceptionHandler {
     // JSON 형식 오류 → 400 (예: {title:  처럼 깨진 JSON)
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleBadJson(HttpMessageNotReadableException e) {
-        return ResponseEntity.badRequest().body(ErrorResponse.of(ErrorCode.INVALID_INPUT));
+        return ResponseEntity.badRequest().body(ErrorResponse.of(ErrorCode.INVALID_REQUEST_BODY));
     }
 
     // 타입 불일치 → 400 (예: /api/memos/abc, Long 자리에 글자)
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
-        return ResponseEntity.badRequest().body(ErrorResponse.of(ErrorCode.INVALID_INPUT));
+        return ResponseEntity.badRequest().body(ErrorResponse.of(ErrorCode.INVALID_PARAMETER));
     }
 
     // 없는 URL → 404 (이게 없으면 맨 아래 안전망이 잡아서 500이 됨)

@@ -22,7 +22,7 @@ public class BookService {
     // 도서 등록
     @Transactional
     public BookResponse create(BookCreateRequest request){
-        // ISBN 중복 검사
+        // R1: ISBN 중복 검사
         if(repository.existsByIsbn(request.isbn())){
             throw new BusinessException(ErrorCode.DUPLICATE_ISBN);
         }

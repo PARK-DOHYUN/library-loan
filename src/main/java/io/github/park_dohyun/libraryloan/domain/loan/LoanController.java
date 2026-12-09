@@ -1,12 +1,12 @@
 package io.github.park_dohyun.libraryloan.domain.loan;
 
-import io.github.park_dohyun.libraryloan.domain.book.BookService;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanRequest;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanResponse;
 import io.github.park_dohyun.libraryloan.global.dto.PageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
 public class LoanController {
 
     private final LoanService loanService;
-    private final BookService bookService;
 
     @PostMapping
     public ResponseEntity<LoanResponse> create(
@@ -37,7 +36,9 @@ public class LoanController {
     public PageResponse<LoanResponse> findAll(
             @RequestParam LoanStatus status,
             @RequestParam String borrowerName,
-            @PageableDefault(size = 10) Pageable pageable
+            // 기본값: 한 페이지 10개, id 내림차순(최신순)
+            // 클라이언트가 ?sort=title,asc를 보내면 그게 우선, 안 보내면 이 기본값 사용
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
     ){
         return PageResponse.from(loanService.findAll(status,borrowerName,pageable));
     }

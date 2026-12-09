@@ -9,6 +9,9 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
     // 특정 도서의 ON_LOAN 상태가 존재한지 확인
     boolean existsByBookIdAndStatus(Long bookId, LoanStatus status);
 
+    // 책 ID
+    Page<Loan> findAllByBookId(Long bookId);
+
     // 상태
     Page<Loan> findAllByStatus(LoanStatus status, Pageable pageable);
 
@@ -16,4 +19,6 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
     Page<Loan> findAllByBorrowerName(String borrowerName, Pageable pageable);
 
     Page<Loan> findAllByStatusAndBorrowerName(LoanStatus status, String borrowerName, Pageable pageable);
+
+
 }

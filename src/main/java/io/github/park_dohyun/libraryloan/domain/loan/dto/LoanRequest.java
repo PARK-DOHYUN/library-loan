@@ -2,21 +2,21 @@ package io.github.park_dohyun.libraryloan.domain.loan.dto;
 
 import io.github.park_dohyun.libraryloan.domain.book.Book;
 import io.github.park_dohyun.libraryloan.domain.loan.Loan;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 
 public record LoanRequest(
-        @NotNull(message = "")
+        @NotNull(message = "책은 필수입니다.")
+        @Positive(message = "bookId는 양수여야 합니다.")
         Long bookId,
 
-        @NotBlank(message = "")
-        @Size(max = 20)
+        @NotBlank(message = "대출자는 필수입니다.")
+        @Size(max = 20, message = "대출자는 20자 이하여야 합니다.")
         String borrowerName,
 
-        @NotNull(message = "")
+        @NotNull(message = "대출 날짜는 필수입니다.")
+        @Future(message = "반납 예정일은 미래여야 합니다.")
         LocalDate dueDate
 
 ) {

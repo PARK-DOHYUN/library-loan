@@ -1,6 +1,5 @@
 package io.github.park_dohyun.libraryloan.domain.loan;
 
-import io.github.park_dohyun.libraryloan.domain.book.Book;
 import io.github.park_dohyun.libraryloan.domain.book.BookService;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanRequest;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanResponse;

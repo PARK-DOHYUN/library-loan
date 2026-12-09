@@ -43,7 +43,7 @@ public class BookService {
 
     // 도서 단건 조회
     public BookDetailResponse available(Long id){
-        boolean available = loanRepository.existsByBookIdAndStatus(id, LoanStatus.ON_LOAN);
+        boolean available = !loanRepository.existsByBookIdAndStatus(id, LoanStatus.ON_LOAN);
         return BookDetailResponse.from(getBook(id),available);
     }
 

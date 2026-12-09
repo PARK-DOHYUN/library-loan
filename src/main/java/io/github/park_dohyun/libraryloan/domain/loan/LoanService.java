@@ -61,8 +61,9 @@ public class LoanService {
         return loans.map(LoanResponse::from);
     }
 
-    public Page<LoanResponse> findAllByStatusAndDueDate(LoanStatus status,LocalDate dueDate, Pageable pageable){
-       Page<Loan> loans = repository.findAllByStatusAndDueDateBefore(status,dueDate,pageable);
+    public Page<LoanResponse> findOverdue(Pageable pageable){
+
+       Page<Loan> loans = repository.findAllByStatusAndDueDateBefore(LoanStatus.ON_LOAN,LocalDate.now(),pageable);
 
         return loans.map(LoanResponse::from);
     }

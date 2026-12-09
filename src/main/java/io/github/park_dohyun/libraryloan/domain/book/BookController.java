@@ -3,10 +3,11 @@ package io.github.park_dohyun.libraryloan.domain.book;
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookCreateRequest;
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookResponse;
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookUpdateRequest;
+import io.github.park_dohyun.libraryloan.domain.loan.LoanService;
+import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanResponse;
 import io.github.park_dohyun.libraryloan.global.dto.PageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 public class BookController {
 
     private  final BookService bookService;
+    private final LoanService loanService;
 
     // 도서 등록
     @PostMapping
@@ -47,6 +49,13 @@ public class BookController {
         return PageResponse.from(bookService.findAll(title,author,pageable));
     }
 
+    @GetMapping("/{id}/loans")
+    public PageResponse<LoanResponse> findAllByBookId(
+            @PathVariable Long id,
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
+    ){
+        return PageResponse.from(loanService.findAllByBookId(id,pageable));
+    }
 
     // 도서 갱신
     @PatchMapping("/{id}")

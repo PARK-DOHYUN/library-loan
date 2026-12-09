@@ -55,6 +55,12 @@ public class LoanService {
         return LoanResponse.from(loan);
     }
 
+    public Page<LoanResponse> findAllByBookId(Long id, Pageable pageable) {
+        Book book = bookRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.BOOK_NOT_FOUND));
+        Page<Loan> loans = repository.findAllByBookId(book.getId(),pageable);
+        return loans.map(LoanResponse::from);
+    }
+
     // 페이징
     public Page<LoanResponse> findAll(LoanStatus loanstatus, String borrowerName, Pageable pageable) {
 

@@ -10,7 +10,7 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
     boolean existsByBookIdAndStatus(Long bookId, LoanStatus status);
 
     // 책 ID
-    Page<Loan> findAllByBookId(Long bookId);
+    Page<Loan> findAllByBookId(Long bookId,Pageable pageable);
 
     // 상태
     Page<Loan> findAllByStatus(LoanStatus status, Pageable pageable);

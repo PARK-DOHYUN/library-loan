@@ -20,8 +20,10 @@ public class LoanService {
     private final LoanRepository repository;
     private final BookRepository bookRepository;
 
-    public LoanResponse create(LoanRequest request, Long id){
-        Book book = bookRepository.findById(id).orElseThrow(()-> new BusinessException(ErrorCode.BOOK_NOT_FOUND));
+    @Transactional
+    public LoanResponse create(LoanRequest request)
+            {
+        Book book = bookRepository.findById(request.bookId()).orElseThrow(()-> new BusinessException(ErrorCode.BOOK_NOT_FOUND));
         Loan saved = repository.save(request.toEntity(book));
 
         return LoanResponse.from(saved);

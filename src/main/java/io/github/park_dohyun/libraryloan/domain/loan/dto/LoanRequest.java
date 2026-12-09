@@ -1,9 +1,6 @@
 package io.github.park_dohyun.libraryloan.domain.loan.dto;
 
 import io.github.park_dohyun.libraryloan.domain.book.Book;
-import io.github.park_dohyun.libraryloan.domain.book.BookRepository;
-import io.github.park_dohyun.libraryloan.domain.book.BookService;
-import io.github.park_dohyun.libraryloan.domain.book.dto.BookResponse;
 import io.github.park_dohyun.libraryloan.domain.loan.Loan;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

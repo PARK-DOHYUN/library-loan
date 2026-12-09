@@ -21,11 +21,10 @@ public class LoanController {
     private final LoanService loanService;
     private final BookService bookService;
 
-    @PostMapping("/{id}")
+    @PostMapping
     public ResponseEntity<LoanResponse> create(
-            @RequestBody @Valid LoanRequest request,
-            @PathVariable Long id){
-        LoanResponse response = loanService.create(request,id);
+            @RequestBody @Valid LoanRequest request){
+        LoanResponse response = loanService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 

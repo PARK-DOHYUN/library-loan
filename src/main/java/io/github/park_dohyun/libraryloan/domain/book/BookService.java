@@ -1,8 +1,11 @@
 package io.github.park_dohyun.libraryloan.domain.book;
 
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookCreateRequest;
+import io.github.park_dohyun.libraryloan.domain.book.dto.BookDetailResponse;
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookResponse;
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookUpdateRequest;
+import io.github.park_dohyun.libraryloan.domain.loan.LoanRepository;
+import io.github.park_dohyun.libraryloan.domain.loan.LoanStatus;
 import io.github.park_dohyun.libraryloan.global.exception.BusinessException;
 import io.github.park_dohyun.libraryloan.global.exception.ErrorCode;
 
@@ -18,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class BookService {
 
     private final BookRepository repository;
+    private final LoanRepository loanRepository;
 
     // 도서 등록
     @Transactional
@@ -38,8 +42,9 @@ public class BookService {
     }
 
     // 도서 단건 조회
-    public BookResponse findById(Long id){
-        return BookResponse.from(getBook(id));
+    public BookDetailResponse available(Long id){
+        boolean available = loanRepository.existsByBookIdAndStatus(id, LoanStatus.ON_LOAN);
+        return BookDetailResponse.from(getBook(id),available);
     }
 
     // 페이징

@@ -1,6 +1,7 @@
 package io.github.park_dohyun.libraryloan.domain.book;
 
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookCreateRequest;
+import io.github.park_dohyun.libraryloan.domain.book.dto.BookDetailResponse;
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookResponse;
 import io.github.park_dohyun.libraryloan.domain.book.dto.BookUpdateRequest;
 import io.github.park_dohyun.libraryloan.domain.loan.LoanService;
@@ -33,9 +34,9 @@ public class BookController {
 
     // 도서 조회
     @GetMapping("/{id}")
-    public BookResponse findById(
+    public BookDetailResponse available(
             @PathVariable Long id){
-        return bookService.findById(id);
+        return bookService.available(id);
     }
 
    @GetMapping

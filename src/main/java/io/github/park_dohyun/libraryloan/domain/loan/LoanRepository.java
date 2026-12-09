@@ -4,6 +4,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.time.LocalDate;
+
 public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     // 특정 도서의 ON_LOAN 상태가 존재한지 확인
@@ -20,5 +22,6 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     Page<Loan> findAllByStatusAndBorrowerName(LoanStatus status, String borrowerName, Pageable pageable);
 
+    Page<Loan> findAllByStatusAndDueDateBefore(LoanStatus status, LocalDate dueDate,Pageable pageable);
 
 }

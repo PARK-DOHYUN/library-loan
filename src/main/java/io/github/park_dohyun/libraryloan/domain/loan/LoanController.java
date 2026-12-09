@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+
 @RestController
 @RequestMapping("/api/loans")
 @RequiredArgsConstructor
@@ -42,6 +44,16 @@ public class LoanController {
     ){
         return PageResponse.from(loanService.findAll(status,borrowerName,pageable));
     }
+
+    @GetMapping("/overdue")
+    public PageResponse<LoanResponse> findAllbyStatusAndDueDateBefore(
+            @RequestParam(required = false) LoanStatus status,
+            @RequestParam(required = false) LocalDate dueDate,
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
+    ){
+        return PageResponse.from(loanService.findAllByStatusAndDueDate(status,dueDate,pageable));
+    }
+
 
     @PatchMapping("/{id}/return")
     public LoanResponse Returned(

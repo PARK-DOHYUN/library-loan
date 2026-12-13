@@ -39,7 +39,7 @@ public class LoanController {
             @RequestParam(required = false) LoanStatus status,
             @RequestParam(required = false) String borrowerName,
             // 기본값: 한 페이지 10개, id 내림차순(최신순)
-            // 클라이언트가 ?sort=title,asc를 보내면 그게 우선, 안 보내면 이 기본값 사용
+            // 클라이언트가 ?sort=dueDate,asc를 보내면 그게 우선, 안 보내면 이 기본값 사용
             @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
     ){
         return PageResponse.from(loanService.findAll(status,borrowerName,pageable));

@@ -58,7 +58,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(HandlerMethodValidationException.class)
-    public ResponseEntity<ErrorResponse> handleValidation(MethodValidationException e){
+    public ResponseEntity<ErrorResponse> handleValidation(HandlerMethodValidationException e){
         return ResponseEntity.badRequest().body(ErrorResponse.of(ErrorCode.INVALID_PARAMETER));
     }
 

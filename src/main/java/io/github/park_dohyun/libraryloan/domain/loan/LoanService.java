@@ -61,6 +61,7 @@ public class LoanService {
         return loans.map(LoanResponse::from);
     }
 
+
     public Page<LoanResponse> findOverdue(Pageable pageable){
 
        Page<Loan> loans = repository.findAllByStatusAndDueDateBefore(LoanStatus.ON_LOAN,LocalDate.now(),pageable);
@@ -91,15 +92,30 @@ public class LoanService {
 
 
     // 반납
+    @Transactional
     public LoanResponse Returned(Long id) {
         Loan loan = getLoan(id);
+
+        // 이미 반납했을면 반납할 수 없다.
+        if(loan.getStatus() == LoanStatus.RETURNED){
+            throw new BusinessException(ErrorCode.LOAN_ALREADY_RETURNED);
+        }
+
         loan.returned();
+
         return LoanResponse.from(loan);
     }
 
     // 연장
+    @Transactional
     public LoanResponse Extend(Long id) {
         Loan loan = getLoan(id);
+
+        // 이미 반납했으면 연장 할 수 없다.
+        if(loan.getStatus() == LoanStatus.RETURNED){
+            throw new BusinessException(ErrorCode.LOAN_ALREADY_RETURNED)
+        }
+
         loan.extend();
         return LoanResponse.from(loan);
     }

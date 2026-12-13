@@ -47,10 +47,8 @@ public class LoanController {
 
     @GetMapping("/overdue")
     public PageResponse<LoanResponse> findOverdue(
-            @RequestParam(required = false) LoanStatus status,
-            @RequestParam(required = false) LocalDate dueDate,
             @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
-    ){
+    ) {
         return PageResponse.from(loanService.findOverdue(pageable));
     }
 

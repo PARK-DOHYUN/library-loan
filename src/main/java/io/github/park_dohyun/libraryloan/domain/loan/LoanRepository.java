@@ -8,6 +8,8 @@ import java.time.LocalDate;
 
 public interface LoanRepository extends JpaRepository<Loan, Long> {
 
+    boolean existsByBookId(Long bookId);
+
     // 특정 도서의 ON_LOAN 상태가 존재한지 확인
     boolean existsByBookIdAndStatus(Long bookId, LoanStatus status);
 

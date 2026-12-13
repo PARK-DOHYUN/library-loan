@@ -34,9 +34,9 @@ public class BookController {
 
     // 도서 조회
     @GetMapping("/{id}")
-    public BookDetailResponse available(
+    public BookDetailResponse findById(
             @PathVariable Long id){
-        return bookService.available(id);
+        return bookService.findById(id);
     }
 
    @GetMapping

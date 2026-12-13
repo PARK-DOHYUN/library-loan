@@ -61,10 +61,12 @@ public class Loan {
 
     public void returned(){
         this.status = LoanStatus.RETURNED;
+        this.dueDate = LocalDate.now();
     }
 
     public void extend(){
         this.extended = true;
+        this.dueDate = this.dueDate.plusDays(7);
     }
 
     public boolean isOverdue(){

@@ -2,17 +2,20 @@ package io.github.park_dohyun.libraryloan.domain.loan;
 
 import io.github.park_dohyun.libraryloan.domain.book.Book;
 import io.github.park_dohyun.libraryloan.domain.book.BookRepository;
+import io.github.park_dohyun.libraryloan.domain.book.dto.PopularBookResponse;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanRequest;
 import io.github.park_dohyun.libraryloan.domain.loan.dto.LoanResponse;
 import io.github.park_dohyun.libraryloan.global.exception.BusinessException;
 import io.github.park_dohyun.libraryloan.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -90,6 +93,13 @@ public class LoanService {
         return loans.map(LoanResponse::from);
     }
 
+    // 인기 도서
+    public List<PopularBookResponse> findPopularBook(int limit){
+        Pageable top = PageRequest.of(0,limit);
+
+        return repository.findPopularBooks(top);
+    }
+
 
     // 반납
     @Transactional
@@ -118,7 +128,7 @@ public class LoanService {
 
         // R6: 이미 연장 했으면 연장 할 수 없다.
         if(loan.isExtended()){
-            throw new BusinessException(ErrorCode.LOAN_ALREADY_RETURNED);
+            throw new BusinessException(ErrorCode.LOAN_ALREADY_EXTENDED);
         }
 
         // R7: 연체 중인 대출은 연장 할 수 없다.

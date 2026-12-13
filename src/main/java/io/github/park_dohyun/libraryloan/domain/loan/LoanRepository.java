@@ -22,7 +22,7 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
                        )
             FROM Loan l JOIN l.book b
             GROUP BY b.id, b.title, b.author
-            ORDER BY COUNT(*) DESC
+            ORDER BY COUNT(l) DESC
            """)
     List<PopularBookResponse> findPopularBooks(Pageable pageable);
 

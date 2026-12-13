@@ -94,7 +94,11 @@ public class LoanService {
     }
 
     // 인기 도서
-    public List<PopularBookResponse> findPopularBook(int limit){
+    public List<PopularBookResponse> findPopularBooks(int limit){
+        if (limit > 20){
+            throw new IllegalArgumentException("최대 20까지 조회 가능합니다.");
+        }
+
         Pageable top = PageRequest.of(0,limit);
 
         return repository.findPopularBooks(top);

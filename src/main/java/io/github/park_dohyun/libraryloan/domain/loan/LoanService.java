@@ -111,9 +111,19 @@ public class LoanService {
     public LoanResponse Extend(Long id) {
         Loan loan = getLoan(id);
 
-        // 이미 반납했으면 연장 할 수 없다.
+        // R5: 이미 반납했으면 연장 할 수 없다.
         if(loan.getStatus() == LoanStatus.RETURNED){
-            throw new BusinessException(ErrorCode.LOAN_ALREADY_RETURNED)
+            throw new BusinessException(ErrorCode.LOAN_ALREADY_RETURNED);
+        }
+
+        // R6: 이미 연장 했으면 연장 할 수 없다.
+        if(loan.isExtended()){
+            throw new BusinessException(ErrorCode.LOAN_ALREADY_RETURNED);
+        }
+
+        // R7: 연체 중인 대출은 연장 할 수 없다.
+        if(loan.isOverdue()){
+            throw new BusinessException(ErrorCode.LOAN_OVERDUE);
         }
 
         loan.extend();

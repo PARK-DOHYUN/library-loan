@@ -61,7 +61,7 @@ public class Loan {
 
     public void returned(){
         this.status = LoanStatus.RETURNED;
-        this.dueDate = LocalDate.now();
+        this.returnedDate = LocalDate.now();
     }
 
     public void extend(){

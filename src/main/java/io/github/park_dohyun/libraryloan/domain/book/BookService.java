@@ -73,7 +73,7 @@ public class BookService {
     public void delete(Long id){
         Book book = getBook(id);
 
-        // 대출 중인 도서는 삭제할 수 없다.
+        // R4: 대출 기록이 있는 도서는 삭제할 수 없다
         if(loanRepository.existsByBookId(id)){
             throw new BusinessException(ErrorCode.BOOK_HAS_LOAN_HISTORY);
         }
